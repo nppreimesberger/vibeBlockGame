@@ -5,17 +5,42 @@ const context = canvas.getContext("2d");
 const scoreElement = document.getElementById("score-value");
 const statusElement = document.getElementById("game-status");
 const restartButton = document.getElementById("restart-button");
+const themeSelect = document.getElementById("theme-select");
 
 const COLS = 10;
 const ROWS = 20;
 const BLOCK_SIZE = 30;
 const DROP_INTERVAL_MS = 550;
 
-const COLORS = {
-  I: "#06b6d4",
-  O: "#facc15",
-  T: "#a855f7",
+const THEMES = {
+  classic: {
+    I: "#06b6d4",
+    O: "#facc15",
+    T: "#a855f7",
+  },
+  ocean: {
+    I: "#38bdf8",
+    O: "#2dd4bf",
+    T: "#0ea5e9",
+  },
+  sunset: {
+    I: "#fb7185",
+    O: "#f97316",
+    T: "#f59e0b",
+  },
+  forest: {
+    I: "#22c55e",
+    O: "#84cc16",
+    T: "#16a34a",
+  },
+  neonBright: {
+    I: "#00f5ff",
+    O: "#39ff14",
+    T: "#ff00ff",
+  },
 };
+
+let activeTheme = "classic";
 
 const PIECES = [
   {
@@ -125,23 +150,32 @@ function drawCell(x, y, color) {
 
 function drawBoard(board) {
   context.clearRect(0, 0, canvas.width, canvas.height);
+  const palette = THEMES[activeTheme];
   board.forEach((row, y) => {
     row.forEach((cell, x) => {
       if (cell !== 0) {
-        drawCell(x, y, COLORS[cell]);
+        drawCell(x, y, palette[cell]);
       }
     });
   });
 }
 
 function drawPiece(piece) {
+  const palette = THEMES[activeTheme];
   piece.shape.forEach((row, y) => {
     row.forEach((cell, x) => {
       if (cell !== 0) {
-        drawCell(piece.x + x, piece.y + y, COLORS[piece.type]);
+        drawCell(piece.x + x, piece.y + y, palette[piece.type]);
       }
     });
   });
+}
+
+function setTheme(themeKey) {
+  if (!Object.hasOwn(THEMES, themeKey)) {
+    return;
+  }
+  activeTheme = themeKey;
 }
 
 const state = {
@@ -253,6 +287,10 @@ function resetGame() {
   updateStatus();
 }
 
+function handleThemeChange(event) {
+  setTheme(event.target.value);
+}
+
 function tick(timestamp) {
   if (state.lastTimestamp === 0) {
     state.lastTimestamp = timestamp;
@@ -278,6 +316,9 @@ function tick(timestamp) {
 
 document.addEventListener("keydown", handleKeyDown);
 restartButton.addEventListener("click", resetGame);
+themeSelect.addEventListener("change", handleThemeChange);
+
+themeSelect.value = activeTheme;
 
 updateScore();
 updateStatus();

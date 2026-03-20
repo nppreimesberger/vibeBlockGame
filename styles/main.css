@@ -89,6 +89,20 @@ nav {
   margin-bottom: 0.4rem;
 }
 
+.theme-row {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-select {
+  min-width: 145px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border);
+  background: #111827;
+  color: var(--text);
+}
+
 #game-canvas {
   width: 100%;
   max-width: 300px;
