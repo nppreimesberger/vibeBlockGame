@@ -103,6 +103,23 @@ nav {
   color: var(--text);
 }
 
+.next-piece-panel {
+  margin: 0.75rem 0 1rem;
+  text-align: center;
+}
+
+.next-piece-panel h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#next-canvas {
+  border: 2px solid #4b5563;
+  border-radius: 0.4rem;
+  background: #0b1020;
+}
+
 #game-canvas {
   width: 100%;
   max-width: 300px;

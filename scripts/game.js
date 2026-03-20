@@ -2,6 +2,8 @@ import { saveScore } from "./storage.js";
 
 const canvas = document.getElementById("game-canvas");
 const context = canvas.getContext("2d");
+const nextCanvas = document.getElementById("next-canvas");
+const nextContext = nextCanvas.getContext("2d");
 const scoreElement = document.getElementById("score-value");
 const statusElement = document.getElementById("game-status");
 const restartButton = document.getElementById("restart-button");
@@ -10,6 +12,7 @@ const themeSelect = document.getElementById("theme-select");
 const COLS = 10;
 const ROWS = 20;
 const BLOCK_SIZE = 30;
+const PREVIEW_BLOCK_SIZE = 24;
 const DROP_INTERVAL_MS = 550;
 
 const THEMES = {
@@ -181,6 +184,7 @@ function setTheme(themeKey) {
 const state = {
   board: createBoard(),
   currentPiece: randomPiece(),
+  nextPiece: randomPiece(),
   score: 0,
   running: true,
   paused: false,
@@ -201,12 +205,45 @@ function updateScore() {
 }
 
 function spawnNextPiece() {
-  state.currentPiece = randomPiece();
+  state.currentPiece = state.nextPiece;
+  state.nextPiece = randomPiece();
   if (!canPlace(state.board, state.currentPiece)) {
     state.running = false;
     saveScore(state.score);
     updateStatus();
   }
+}
+
+function drawNextPiece(piece) {
+  nextContext.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+  const palette = THEMES[activeTheme];
+  const shape = piece.shape;
+  const shapeRows = shape.length;
+  const shapeCols = shape[0].length;
+  const offsetX = Math.floor((nextCanvas.width - shapeCols * PREVIEW_BLOCK_SIZE) / 2);
+  const offsetY = Math.floor((nextCanvas.height - shapeRows * PREVIEW_BLOCK_SIZE) / 2);
+
+  shape.forEach((row, y) => {
+    row.forEach((cell, x) => {
+      if (cell === 0) {
+        return;
+      }
+      nextContext.fillStyle = palette[piece.type];
+      nextContext.fillRect(
+        offsetX + x * PREVIEW_BLOCK_SIZE,
+        offsetY + y * PREVIEW_BLOCK_SIZE,
+        PREVIEW_BLOCK_SIZE,
+        PREVIEW_BLOCK_SIZE
+      );
+      nextContext.strokeStyle = "#111827";
+      nextContext.strokeRect(
+        offsetX + x * PREVIEW_BLOCK_SIZE,
+        offsetY + y * PREVIEW_BLOCK_SIZE,
+        PREVIEW_BLOCK_SIZE,
+        PREVIEW_BLOCK_SIZE
+      );
+    });
+  });
 }
 
 function lockCurrentPiece() {
@@ -278,6 +315,7 @@ function handleKeyDown(event) {
 function resetGame() {
   state.board = createBoard();
   state.currentPiece = randomPiece();
+  state.nextPiece = randomPiece();
   state.score = 0;
   state.running = true;
   state.paused = false;
@@ -310,6 +348,7 @@ function tick(timestamp) {
   if (state.running) {
     drawPiece(state.currentPiece);
   }
+  drawNextPiece(state.nextPiece);
 
   requestAnimationFrame(tick);
 }
