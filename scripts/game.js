@@ -20,26 +20,31 @@ const THEMES = {
     I: "#06b6d4",
     O: "#facc15",
     T: "#a855f7",
+    Z: "#ef4444",
   },
   ocean: {
     I: "#38bdf8",
     O: "#2dd4bf",
     T: "#0ea5e9",
+    Z: "#f43f5e",
   },
   sunset: {
     I: "#fb7185",
     O: "#f97316",
     T: "#f59e0b",
+    Z: "#be123c",
   },
   forest: {
     I: "#22c55e",
     O: "#84cc16",
     T: "#16a34a",
+    Z: "#dc2626",
   },
   neonBright: {
     I: "#00f5ff",
     O: "#39ff14",
     T: "#ff00ff",
+    Z: "#ff073a",
   },
 };
 
@@ -62,6 +67,13 @@ const PIECES = [
     shape: [
       [0, 1, 0],
       [1, 1, 1],
+    ],
+  },
+  {
+    type: "Z",
+    shape: [
+      [1, 1, 0],
+      [0, 1, 1],
     ],
   },
 ];
