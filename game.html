@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Block Drop - Game</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Block Drop</h1>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="game.html">Play</a>
+        <a class="nav-link" href="highscores.html">Highscores</a>
+      </nav>
+    </header>
+
+    <main class="container game-layout">
+      <section class="panel game-panel">
+        <h2>Game</h2>
+        <div class="score-row">
+          <span>Score:</span>
+          <strong id="score-value">0</strong>
+        </div>
+        <div class="score-row">
+          <span>Status:</span>
+          <strong id="game-status">Running</strong>
+        </div>
+        <canvas
+          id="game-canvas"
+          width="300"
+          height="600"
+          aria-label="Tetris game board"
+        ></canvas>
+        <div class="controls">
+          <button id="restart-button" type="button">Restart</button>
+          <a class="button button-secondary" href="highscores.html">View Highscores</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="scripts/game.js"></script>
+  </body>
+  </html>
